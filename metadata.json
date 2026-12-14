@@ -1,0 +1,6 @@
+{
+  "name": "PortalCard iBridge",
+  "description": "Connect your Polkadot wallet, verify your iBridge transfer, and generate a clean shareable card for X.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,37 @@
+name: Build PortalCard ink! Contract
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'contracts/portalcard_registry/**'
+      - '.github/workflows/build-contract.yml'
+
+jobs:
+  build-ink-contract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rust-src
+
+      - name: Install cargo-contract
+        run: cargo install cargo-contract --version 4.1.1 --locked
+
+      - name: Build ink! contract
+        working-directory: contracts/portalcard_registry
+        run: cargo contract build --release
+
+      - name: Upload compiled contract artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: portalcard-registry-ink
+          path: |
+            contracts/portalcard_registry/target/ink/portalcard_registry.wasm
+            contracts/portalcard_registry/target/ink/portalcard_registry.json
+            contracts/portalcard_registry/target/ink/portalcard_registry.contract
